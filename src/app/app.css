@@ -1,0 +1,64 @@
+@keyframes explode {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fireEffect {
+      0% { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff5500; }
+      50% { text-shadow: 0 0 20px #ff5500, 0 0 30px #ff0000; }
+      100% { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff5500; }
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Impact', sans-serif;
+      color: #ff0000;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 3em;
+      text-shadow: 3px 3px 10px #000;
+      margin-bottom: 30px;
+    }
+
+    .date-input {
+      font-size: 1.5em;
+      padding: 10px;
+      border: 3px solid #ff0000;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      margin-bottom: 40px;
+    }
+
+    .result {
+      font-size: 3em;
+      padding: 20px 40px;
+      border: 3px solid #ff0000;
+      border-radius: 15px;
+      background: rgba(0,0,0,0.7);
+      transition: opacity 0.3s, transform 0.3s;
+      font-family: 'Creepster', cursive; /* félelmetes betűtípus */
+      letter-spacing: 2px;
+    }
+
+    .result.show {
+      animation: explode 0.5s forwards;
+    }
+
+    .result.fire {
+      animation: explode 0.5s forwards, fireEffect 1s infinite alternate;
+    }
